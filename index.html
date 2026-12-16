@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b12" />
+    <title>TechStore - Technology and Smartphones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TechStore home page">
+        <span class="brand-icon" aria-hidden="true">
+          <span class="brand-screen"></span>
+        </span>
+        <span>Tech<span>Store</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Navegacao principal">
+        <a class="active" href="#">Home</a>
+        <a href="#categorias">Categories</a>
+        <a href="#ofertas">Offers</a>
+        <a href="#sobre">About</a>
+      </nav>
+
+      <div class="actions">
+        <button type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+        </button>
+        <button type="button" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11h10.7l2-7H7"></path><circle cx="9" cy="19" r="1"></circle><circle cx="17" cy="19" r="1"></circle></svg>
+        </button>
+        <button type="button" aria-label="My account">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.7-4 3-6 6.5-6s5.8 2 6.5 6"></path></svg>
+        </button>
+      </div>
+
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">The best<br />brands, in one<br /><span>place.</span></h1>
+          <p>Cutting-edge technology, incredible prices<br />and nationwide delivery.</p>
+          <a class="primary-button" href="#categorias">View Offers <span aria-hidden="true">›</span></a>
+        </div>
+
+        <div class="hero-phones" aria-hidden="true">
+          <div class="phone phone-a">
+            <div class="camera island-four"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="phone phone-b">
+            <div class="camera island-five"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="phone phone-c">
+            <div class="camera island-three"><i></i><i></i><i></i></div>
+            <span class="motorola">M</span>
+          </div>
+          <div class="phone phone-d">
+            <div class="camera island-three"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="hero-dots" aria-label="Selecione o destaque">
+          <button class="active" type="button" data-slide="1" aria-label="Slide 1"></button>
+          <button type="button" data-slide="2" aria-label="Slide 2"></button>
+          <button type="button" data-slide="3" aria-label="Slide 3"></button>
+          <button type="button" data-slide="4" aria-label="Slide 4"></button>
+        </div>
+      </section>
+
+      <section class="brands" id="categorias">
+        <div class="section-heading">
+          <h2>Choose your brand</h2>
+          <a href="#">View all categories <span aria-hidden="true">›</span></a>
+        </div>
+
+        <div class="brand-grid">
+          <article class="brand-card apple-card">
+            <div class="brand-copy">
+              <svg class="apple-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16.7 12.8c0-3 2.4-4.4 2.5-4.5-1.4-2-3.5-2.2-4.2-2.2-1.8-.2-3.5 1.1-4.4 1.1-.9 0-2.3-1.1-3.8-1.1-2 0-3.8 1.2-4.8 3-2.1 3.6-.5 8.9 1.5 11.8 1 1.4 2.2 3 3.8 2.9 1.5-.1 2.1-1 4-1 1.8 0 2.4 1 4 1 1.7 0 2.7-1.5 3.7-2.9 1.2-1.7 1.7-3.4 1.7-3.5-.1 0-3.9-1.5-4-4.6ZM13.8 4.2c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.6 1.8-.8.9-1.5 2.3-1.3 3.7 1.4.1 2.8-.7 3.7-1.7Z"/>
+              </svg>
+              <h3>Apple</h3>
+              <p>Innovation in<br />every detail.</p>
+              <div class="activation-price"><strong>US$ 12</strong><span>per activation</span></div>
+              <a href="#">Explore <span aria-hidden="true">›</span></a>
+            </div>
+            <div class="card-phone iphone" aria-hidden="true">
+              <div class="camera island-four"><i></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <article class="brand-card samsung-card">
+            <div class="brand-copy">
+              <strong class="samsung-logo">SAMSUNG</strong>
+              <p>Technology that<br />connects you.</p>
+              <div class="activation-price"><strong>US$ 14</strong><span>per activation</span></div>
+              <a href="#">Explore <span aria-hidden="true">›</span></a>
+            </div>
+            <div class="card-phone samsung" aria-hidden="true">
+              <div class="camera island-five"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article>
+
+          <article class="brand-card motorola-card">
+            <div class="brand-copy">
+              <div class="motorola-logo" aria-hidden="true">M</div>
+              <h3>motorola</h3>
+              <p>Performance<br />for your day.</p>
+              <div class="activation-price"><strong>US$ 14</strong><span>per activation</span></div>
+              <a href="#">Explore <span aria-hidden="true">›</span></a>
+            </div>
+            <div class="card-phone moto" aria-hidden="true">
+              <div class="camera island-three"><i></i><i></i><i></i></div>
+              <span>M</span>
+            </div>
+          </article>
+
+          <article class="brand-card xiaomi-card">
+            <div class="brand-copy">
+              <div class="mi-logo" aria-hidden="true">mi</div>
+              <h3>xiaomi</h3>
+              <p>More for you.</p>
+              <div class="activation-price"><strong>US$ 14</strong><span>per activation</span></div>
+              <a href="apps-xiaomi.html">Explore <span aria-hidden="true">›</span></a>
+            </div>
+            <div class="card-phone redmi" aria-hidden="true">
+              <div class="camera island-three"><i></i><i></i><i></i></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="benefits" id="sobre" aria-label="Beneficios">
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"></path><circle cx="7" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+          <div><strong>Fast Delivery</strong><span>Across the country</span></div>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+          <div><strong>Secure Purchase</strong><span>Your data is protected</span></div>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h5"></path></svg>
+          <div><strong>Flexible Payments</strong><span>Up to 12 installments</span></div>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"></path><path d="M4 13h3v5H4zM17 13h3v5h-3zM17 18c-1 2-3 3-5 3"></path></svg>
+          <div><strong>Expert Support</strong><span>We are always here</span></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
