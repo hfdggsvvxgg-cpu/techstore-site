@@ -10,15 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Remonta phone-22-foss-debug.apk
+      - name: Remonta APKs enviados em partes
         run: |
-          cat downloads/phone-22-foss-debug.apk.part-* > downloads/phone-22-foss-debug.apk
-          rm downloads/phone-22-foss-debug.apk.part-*
+          for base in $(ls downloads/*.part-* | sed 's/\.part-.*//' | sort -u); do
+            echo "Remontando $base"
+            cat "$base".part-* > "$base"
+            rm "$base".part-*
+          done
           ls -la downloads/
-      - name: Commita o APK remontado
+      - name: Commita os APKs remontados
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add downloads/
-          git commit -m "Remonta phone-22-foss-debug.apk a partir das partes"
+          git commit -m "Remonta APK a partir das partes"
           git push
