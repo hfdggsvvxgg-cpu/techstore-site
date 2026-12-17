@@ -39,31 +39,45 @@ function startCarousel() {
 
 let carouselInterval = startCarousel();
 
-const adModal = document.querySelector("#xiaomi-ad");
-const adVideo = document.querySelector("#xiaomi-ad-video");
+const adModal = document.querySelector(".ad-modal");
+const adVideo = adModal?.querySelector("video");
 
 if (adModal && adVideo) {
   adModal.hidden = false;
   document.body.style.overflow = "hidden";
   adVideo.volume = 1;
+  adVideo.removeAttribute("controls");
   adVideo.load();
 
   const startAtFullVolume = () => {
     adVideo.volume = 1;
     adVideo.muted = false;
-    adVideo.play().catch(() => {});
+    adVideo.play().catch(() => {
+      // Autoplay com som bloqueado: toca no primeiro clique/toque no anúncio.
+      const resume = () => { adVideo.play().catch(() => {}); };
+      adModal.addEventListener("click", resume, { once: true });
+    });
   };
 
   adVideo.addEventListener("canplay", startAtFullVolume, { once: true });
   adVideo.addEventListener("error", () => {
     adVideo.src = "assets/anuncio-armazenamento-legendado.mp4";
     adVideo.load();
+  }, { once: true });
+
+  // Sem pular o anúncio: se tentar avançar, volta pro ponto assistido.
+  let watchedUntil = 0;
+  adVideo.addEventListener("timeupdate", () => {
+    if (!adVideo.seeking) watchedUntil = Math.max(watchedUntil, adVideo.currentTime);
+  });
+  adVideo.addEventListener("seeking", () => {
+    if (adVideo.currentTime > watchedUntil + 0.5) adVideo.currentTime = watchedUntil;
   });
 
-  const closeAdAfterVideo = () => {
+  // Só fecha quando o anúncio termina de passar todinho.
+  adVideo.addEventListener("ended", () => {
     adVideo.pause();
     adModal.hidden = true;
     document.body.style.overflow = "";
-  };
-  adVideo.addEventListener("ended", closeAdAfterVideo);
+  });
 }
