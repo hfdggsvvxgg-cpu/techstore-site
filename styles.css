@@ -1077,3 +1077,22 @@ button {
     width: 100%;
   }
 }
+
+/* Banners em formato mobile */
+@media (max-width: 650px) {
+  .hero.banner-slide {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    background:
+      url("assets/low-storage-banner-mobile.jpg") center / cover no-repeat,
+      #04122c;
+  }
+
+  .hero.hardware-slide {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    background:
+      url("assets/emulate-hardware-banner-mobile.jpg") center / cover no-repeat,
+      #04122c;
+  }
+}
