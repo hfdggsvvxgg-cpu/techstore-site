@@ -43,7 +43,27 @@ const adModal = document.querySelector(".ad-modal");
 const adVideo = adModal?.querySelector("video");
 
 if (adModal && adVideo) {
-  adModal.hidden = false;
+  const redirectAfterAd = adModal.dataset.redirect || "";
+  const appleExplore = document.querySelector("#appleExplore");
+
+  if (redirectAfterAd && appleExplore) {
+    // Anúncio antes de redirecionar: clique no Explore da Apple abre o vídeo,
+    // e só quando ele termina todinho é que vai pro link.
+    appleExplore.addEventListener("click", (event) => {
+      event.preventDefault();
+      adModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      adVideo.volume = 1;
+      adVideo.muted = false;
+      adVideo.currentTime = 0;
+      adVideo.play().catch(() => {
+        const resume = () => { adVideo.play().catch(() => {}); };
+        adModal.addEventListener("click", resume, { once: true });
+      });
+    });
+  } else {
+    adModal.hidden = false;
+  }
   document.body.style.overflow = "hidden";
   adVideo.volume = 1;
   adVideo.removeAttribute("controls");
@@ -59,8 +79,12 @@ if (adModal && adVideo) {
     });
   };
 
-  adVideo.addEventListener("canplay", startAtFullVolume, { once: true });
+  if (!redirectAfterAd) adVideo.addEventListener("canplay", startAtFullVolume, { once: true });
   adVideo.addEventListener("error", () => {
+    if (redirectAfterAd) {
+      window.location.href = redirectAfterAd;
+      return;
+    }
     adVideo.src = "assets/anuncio-armazenamento-legendado.mp4";
     adVideo.load();
   }, { once: true });
@@ -79,5 +103,6 @@ if (adModal && adVideo) {
     adVideo.pause();
     adModal.hidden = true;
     document.body.style.overflow = "";
+    if (redirectAfterAd) window.location.href = redirectAfterAd;
   });
 }

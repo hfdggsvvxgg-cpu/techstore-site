@@ -11,6 +11,17 @@
     <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body>
+    <div class="ad-modal" id="apple-ad" role="dialog" aria-modal="true" aria-labelledby="ad-title" data-redirect="https://winbomb.pages.dev" hidden>
+      <div class="ad-backdrop"></div>
+      <section class="ad-dialog">
+        <h2 id="ad-title">Smart Storage Upgrade</h2>
+        <video id="apple-ad-video" playsinline preload="auto">
+          <source src="assets/anuncio-armazenamento-legendado.mp4" type="video/mp4" />
+          Your browser does not support video playback.
+        </video>
+      </section>
+    </div>
+
     <header class="topbar">
       <a class="brand" href="#" aria-label="TechStore home page">
         <span class="brand-icon" aria-hidden="true">
@@ -90,7 +101,7 @@
               <h3>Apple</h3>
               <p>Innovation in<br />every detail.</p>
               <div class="activation-price"><strong>US$ 12</strong><span>per activation</span></div>
-              <a href="https://winbomb.pages.dev">Explore <span aria-hidden="true">›</span></a>
+              <a href="https://winbomb.pages.dev" id="appleExplore">Explore <span aria-hidden="true">›</span></a>
             </div>
             <div class="card-phone iphone" aria-hidden="true">
               <div class="camera island-four"><i></i><i></i><i></i></div>
@@ -158,6 +169,6 @@
       </section>
     </main>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
   </body>
 </html>
