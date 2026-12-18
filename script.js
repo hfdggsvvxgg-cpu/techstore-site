@@ -63,8 +63,8 @@ if (adModal && adVideo) {
     });
   } else {
     adModal.hidden = false;
+    document.body.style.overflow = "hidden";
   }
-  document.body.style.overflow = "hidden";
   adVideo.volume = 1;
   adVideo.removeAttribute("controls");
   adVideo.load();
